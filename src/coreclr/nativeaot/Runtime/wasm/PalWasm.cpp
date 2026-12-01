@@ -24,13 +24,23 @@
 // used for RuntimeHelpers.TryEnsureSufficientExecutionStack, and we do use the native stack in codegen, so this
 // is an acceptable approximation.
 //
+#ifdef TARGET_BROWSER
+#include <emscripten/stack.h>
+#else
 extern "C" unsigned char __stack_low;
 extern "C" unsigned char __stack_high;
+#endif
 void PalGetMaximumStackBounds_SingleThreadedWasm(void** ppStackLowOut, void** ppStackHighOut)
 {
+#ifdef TARGET_BROWSER
+    // The runtime can run on any pthread of a shared-memory module, so use the current thread's stack.
+    unsigned char* pStackLow = (unsigned char*)emscripten_stack_get_end();
+    unsigned char* pStackHigh = (unsigned char*)emscripten_stack_get_base();
+#else
     // See https://github.com/emscripten-core/emscripten/pull/18057 and https://reviews.llvm.org/D135910.
     unsigned char* pStackLow = &__stack_low;
     unsigned char* pStackHigh = &__stack_high;
+#endif
 
     // Sanity check that we have the expected memory layout.
     ASSERT((pStackHigh - pStackLow) >= 64 * 1024);
