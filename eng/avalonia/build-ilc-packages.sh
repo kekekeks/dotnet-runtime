@@ -37,6 +37,6 @@ t2=$(date +%s)
 t3=$(date +%s)
 ./build.sh libs+nativeaot.packages -a x64 -c Release -cross "$OFFICIAL" -ci
 t4=$(date +%s)
-pwsh eng/pipelines/runtimelab/remove-duplicate-packages.ps1 -Config Release -HostArch x64 -TargetOS browser -TargetArch wasm
 echo "timing: wasm runtime+libs $((t1-t0))s, ILC $((t2-t1))s, target packages $((t3-t2))s, host libs+packages $((t4-t3))s"
+ls -la artifacts/packages/Release/Shipping
 df -h "$PWD"

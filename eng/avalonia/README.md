@@ -7,7 +7,8 @@ the Avalonia browser worker compositor needs, plus `.github/workflows/avalonia-n
 |---|---|
 | `Microsoft.DotNet.ILCompiler.LLVM`, `runtime.linux-x64.Microsoft.DotNet.ILCompiler.LLVM`, `runtime.browser-wasm.Microsoft.DotNet.ILCompiler.LLVM` | the NativeAOT-LLVM compiler and runtime packs, built from this branch like the runtimelab official build |
 | `Avalonia.NativeAotLlvm.RuntimeBitcode.browser-wasm` | the native runtime as LLVM bitcode (`-flto -matomics -mbulk-memory`, Emscripten 6.0.2 clang from the .NET 11 `wasm-tools` workload), in `runtimes/browser-wasm/bitcode/` |
-| `Avalonia.NativeAotLlvm.LlvmTools.linux-x64` | `opt`, `llvm-link`, `llvm-dis`, `llvm-as`, `llvm-nm`, `llvm-extract` 23.1.0 from dotnet/llvm-project `ba8b85b327886a45b1574ba7b3a1cf8bd133a087`, in `tools/bin/` |
+| `Avalonia.NativeAotLlvm.LlvmTools.linux-x64` | `llvm-link`, `llvm-dis`, `llvm-as`, `llvm-nm`, `llvm-extract` 23.1.0 from dotnet/llvm-project `ba8b85b327886a45b1574ba7b3a1cf8bd133a087`, in `tools/bin/` |
+| `Avalonia.NativeAotLlvm.Opt.linux-x64` | `opt` from the same build, in `tools/bin/` (a separate package, because the feed limits the package size) |
 
 All packages of one run share one version, `10.0.0-avalonia.<date stamp>.<run number>`. The workflow pushes them to
 `https://nuget.avaloniaui.net/feeds/runtime-experiments/v3/index.json` (anonymous restore) and uploads them as the

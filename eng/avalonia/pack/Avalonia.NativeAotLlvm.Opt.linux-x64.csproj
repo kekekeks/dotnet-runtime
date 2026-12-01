@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="Pack.props" />
+  <PropertyGroup>
+    <Description>LLVM 23.1.0 opt (dotnet/llvm-project ba8b85b3) for linux-x64, for the Avalonia worker compositor bundle. A separate package, because the feed limits the package size.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(ContentDir)/bin/opt" Pack="true" PackagePath="tools/bin/" />
+    <None Include="$(ContentDir)/*.txt" Pack="true" PackagePath="tools/" />
+  </ItemGroup>
+</Project>
