@@ -7,7 +7,8 @@ set -euxo pipefail
 : "${TOOLS_DIR:?}"
 export ROOTFS_DIR=${ROOTFS_DIR:-/crossrootfs/x64}
 OFFICIAL="/p:OfficialBuildId=$OFFICIAL_BUILD_ID"
-git config --global --add safe.directory "$PWD"
+# Cached trees belong to the runner user, the container runs as root.
+git config --global --add safe.directory '*'
 # The container has python3 but no python; emsdk and emsdk_env.sh honor EMSDK_PYTHON.
 export EMSDK_PYTHON=${EMSDK_PYTHON:-$(command -v python3)}
 
@@ -19,10 +20,10 @@ if [ ! -x "$TOOLS_DIR/emsdk/upstream/emscripten/emcc" ]; then
 fi
 export EMSDK=$TOOLS_DIR/emsdk
 
-# LLVM 18.1.3 (LLVMCore, LLVMBitWriter) for the LLVM JIT that ILC uses.
-if [ -d "$TOOLS_DIR/llvm-project/.git" ]; then
-    pwsh eng/pipelines/runtimelab/install-llvm.ps1 -CloneDir "$TOOLS_DIR" -Configs Release -Arch x64 -NoClone
-else
+# LLVM 18.1.3 (LLVMCore, LLVMBitWriter) for the LLVM JIT that ILC uses. A cached build is used as is.
+LLVM_BUILD=$TOOLS_DIR/llvm-project/build-release
+if [ ! -f "$LLVM_BUILD/lib/libLLVMCore.a" ] || [ ! -f "$LLVM_BUILD/lib/libLLVMBitWriter.a" ]; then
+    rm -rf "$TOOLS_DIR/llvm-project"
     pwsh eng/pipelines/runtimelab/install-llvm.ps1 -CloneDir "$TOOLS_DIR" -Configs Release -Arch x64 -CI
 fi
 export LLVM_CMAKE_CONFIG=$TOOLS_DIR/llvm-project/build-release/lib/cmake/llvm
