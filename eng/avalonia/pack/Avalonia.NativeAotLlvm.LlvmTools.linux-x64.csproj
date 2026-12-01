@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="Pack.props" />
+  <PropertyGroup>
+    <Description>LLVM 23.1.0 opt, llvm-link, llvm-dis, llvm-as, llvm-nm and llvm-extract (dotnet/llvm-project ba8b85b3) for linux-x64, for the Avalonia worker compositor bundle.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(ContentDir)/bin/*" Pack="true" PackagePath="tools/bin/" />
+    <None Include="$(ContentDir)/*.txt" Pack="true" PackagePath="tools/" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,7 @@
+<Project>
+  <!-- Keeps the runtimelab build settings out of these packaging projects. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps>
+  </PropertyGroup>
+</Project>

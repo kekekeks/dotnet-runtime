@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="Pack.props" />
+  <PropertyGroup>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Description>NativeAOT-LLVM runtime for browser-wasm as LLVM bitcode (clang 23, -flto -matomics -mbulk-memory), for the Avalonia worker compositor bundle.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(ContentDir)/*" Pack="true" PackagePath="runtimes/browser-wasm/bitcode/" />
+  </ItemGroup>
+</Project>
