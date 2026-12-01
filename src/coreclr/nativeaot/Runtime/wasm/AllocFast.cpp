@@ -30,7 +30,8 @@ extern "C" void* RhpGcAlloc(MethodTable* pEEType, uint32_t uFlags, uintptr_t num
 
 // Note that the emulated exception handling model requires us to call all managed methods that may/will throw
 // only in the tail-like position so that control can immediately return to the caller in case of an exception.
-extern "C" void RhExceptionHandling_FailedAllocation(void* pShadowStack, MethodTable* pEEType, bool isOverflow);
+// The managed definition takes the bool as i8 (C++ bool is i1), so the declaration uses uint8_t.
+extern "C" void RhExceptionHandling_FailedAllocation(void* pShadowStack, MethodTable* pEEType, uint8_t isOverflow);
 
 // Automatic finalization.
 extern "C" void RhpPInvoke(PInvokeTransitionFrame* pFrame);

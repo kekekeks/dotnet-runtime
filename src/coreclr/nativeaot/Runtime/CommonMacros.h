@@ -259,7 +259,13 @@ typedef uint8_t CODE_LOCATION;
 
 typedef bool CLR_BOOL;
 
+#ifdef TARGET_WASM
+// ILC declares bool returns as i8. With int32_t, a module that links ILC and runtime bitcode together
+// has mismatched call sites, which the wasm backend turns into trapping stubs.
+typedef uint8_t FC_BOOL_RET;
+#else
 typedef int32_t FC_BOOL_RET;
+#endif
 typedef int32_t FC_BOOL_ARG;
 
 #define FC_RETURN_BOOL(x)   do { return !!(x); } while(0)
