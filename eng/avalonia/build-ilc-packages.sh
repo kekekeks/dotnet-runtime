@@ -8,11 +8,14 @@ set -euxo pipefail
 export ROOTFS_DIR=${ROOTFS_DIR:-/crossrootfs/x64}
 OFFICIAL="/p:OfficialBuildId=$OFFICIAL_BUILD_ID"
 git config --global --add safe.directory "$PWD"
+# The container has python3 but no python; emsdk and emsdk_env.sh honor EMSDK_PYTHON.
+export EMSDK_PYTHON=${EMSDK_PYTHON:-$(command -v python3)}
 
 # Emscripten 3.1.56 (emsdk at the commit runtimelab pins), for the wasm objects in the browser-wasm runtime pack.
 if [ ! -x "$TOOLS_DIR/emsdk/upstream/emscripten/emcc" ]; then
     rm -rf "$TOOLS_DIR/emsdk"
     pwsh eng/pipelines/runtimelab/install-emscripten.ps1 "$TOOLS_DIR"
+    [ -x "$TOOLS_DIR/emsdk/upstream/emscripten/emcc" ] || { echo "emsdk install failed"; exit 1; }
 fi
 export EMSDK=$TOOLS_DIR/emsdk
 
