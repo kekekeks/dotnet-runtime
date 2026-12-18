@@ -6,7 +6,7 @@ the Avalonia browser worker compositor needs, plus `.github/workflows/avalonia-n
 | Package | Content |
 |---|---|
 | `Microsoft.DotNet.ILCompiler.LLVM`, `runtime.linux-x64.Microsoft.DotNet.ILCompiler.LLVM`, `runtime.browser-wasm.Microsoft.DotNet.ILCompiler.LLVM` | the NativeAOT-LLVM compiler and runtime packs, built from this branch like the runtimelab official build |
-| `Avalonia.NativeAotLlvm.RuntimeBitcode.browser-wasm` | the native runtime as LLVM bitcode (`-flto -matomics -mbulk-memory`, Emscripten 6.0.2 clang from the .NET 11 `wasm-tools` workload), in `runtimes/browser-wasm/bitcode/` |
+| `Avalonia.NativeAotLlvm.RuntimeBitcode.browser-wasm` | the native runtime as LLVM bitcode (`-flto -matomics -mbulk-memory`, Emscripten 6.0.2 clang from the .NET 11 `wasm-tools` workload), in `runtimes/browser-wasm/bitcode/`, and the bundle scripts in `tools/bundle/` |
 | `Avalonia.NativeAotLlvm.LlvmTools.linux-x64` | `llvm-link`, `llvm-dis`, `llvm-as`, `llvm-nm`, `llvm-extract` 23.1.0 from dotnet/llvm-project `ba8b85b327886a45b1574ba7b3a1cf8bd133a087`, in `tools/bin/` |
 | `Avalonia.NativeAotLlvm.Opt.linux-x64` | `opt` from the same build, in `tools/bin/` (a separate package, because the feed limits the package size) |
 
@@ -18,4 +18,6 @@ Scripts:
 - `build-ilc-packages.sh` runs in the runtimelab cross-build container and follows `eng/pipelines/runtimelab-official.yml`.
 - `build-runtime-bitcode.sh` builds the bitcode runtime on the runner.
 - `build-llvm-tools.sh` builds the LLVM tools.
-- `pack/` packs the bitcode runtime and the tools.
+- `bundle/bundle.sh` turns the ILC output of a library and the bitcode runtime into `libavc.a`: one internalized wasm object
+  that exports only the `avc_*` functions. It runs from the package, as `bash tools/bundle/bundle.sh <ilc-native-dir> <out-dir>`.
+- `pack/` packs the bitcode runtime with the bundle scripts, and the tools.

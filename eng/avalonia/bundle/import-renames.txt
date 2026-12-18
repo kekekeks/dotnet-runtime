@@ -1,0 +1,3 @@
+# <bundle import> <host implementation>
+# The bundle must not call imports whose implementation belongs to Mono's JS runtime on the main thread.
+SystemJS_RandomBytes avc_host_random_bytes

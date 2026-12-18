@@ -2,9 +2,10 @@
   <Import Project="Pack.props" />
   <PropertyGroup>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <Description>NativeAOT-LLVM runtime for browser-wasm as LLVM bitcode (clang 23, -flto -matomics -mbulk-memory), for the Avalonia worker compositor bundle.</Description>
+    <Description>NativeAOT-LLVM runtime for browser-wasm as LLVM bitcode (clang 23, -flto -matomics -mbulk-memory), for the Avalonia worker compositor bundle, with the bundle scripts that turn ILC output and this runtime into one wasm object.</Description>
   </PropertyGroup>
   <ItemGroup>
     <None Include="$(ContentDir)/*" Pack="true" PackagePath="runtimes/browser-wasm/bitcode/" />
+    <None Include="../bundle/*" Pack="true" PackagePath="tools/bundle/" />
   </ItemGroup>
 </Project>
